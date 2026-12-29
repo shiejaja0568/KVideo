@@ -18,7 +18,7 @@ import {
     rectSortingStrategy,
 } from '@dnd-kit/sortable';
 import { SortableTag, Tag } from './SortableTag';
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, type PointerEvent as ReactPointerEvent, type MouseEvent as ReactMouseEvent } from 'react';
 import { Icons } from '@/components/ui/Icon';
 import { useTraditionalText } from '@/lib/hooks/useTraditionalText';
 
@@ -52,6 +52,9 @@ export function TagList({
     recommendTag,
 }: TagListProps) {
     const scrollContainerRef = useRef<HTMLDivElement>(null);
+    const dragScrollRef = useRef<{ startX: number; startScrollLeft: number; moved: boolean } | null>(null);
+    const suppressClickRef = useRef(false);
+    const [isDragScrolling, setIsDragScrolling] = useState(false);
     const [activeId, setActiveId] = useState<string | null>(null);
     const recommendationLabel = useTraditionalText(recommendTag?.label ?? '');
     const activeTagLabel = useTraditionalText(tags.find((tag) => tag.id === activeId)?.label ?? '');
@@ -99,6 +102,52 @@ export function TagList({
         };
     }, []);
 
+    // Drag-to-scroll with the mouse (outside tag-manager mode, where dragging sorts instead).
+    // Touch keeps native overflow scrolling; the container's touch-action allows pan-x.
+    const handlePointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+        if (showTagManager || e.pointerType === 'touch' || e.button !== 0) return;
+        const container = scrollContainerRef.current;
+        if (!container || container.scrollWidth <= container.clientWidth) return;
+
+        dragScrollRef.current = {
+            startX: e.clientX,
+            startScrollLeft: container.scrollLeft,
+            moved: false,
+        };
+
+        const handleMove = (ev: PointerEvent) => {
+            const drag = dragScrollRef.current;
+            if (!drag) return;
+            const dx = ev.clientX - drag.startX;
+            if (!drag.moved && Math.abs(dx) <= 4) return;
+            drag.moved = true;
+            setIsDragScrolling(true);
+            container.scrollLeft = drag.startScrollLeft - dx;
+        };
+
+        const handleUp = () => {
+            window.removeEventListener('pointermove', handleMove);
+            window.removeEventListener('pointerup', handleUp);
+            window.removeEventListener('pointercancel', handleUp);
+            // Releasing a drag must not select the tag under the pointer.
+            if (dragScrollRef.current?.moved) suppressClickRef.current = true;
+            dragScrollRef.current = null;
+            setIsDragScrolling(false);
+        };
+
+        window.addEventListener('pointermove', handleMove);
+        window.addEventListener('pointerup', handleUp);
+        window.addEventListener('pointercancel', handleUp);
+    };
+
+    const handleClickCapture = (e: ReactMouseEvent<HTMLDivElement>) => {
+        if (suppressClickRef.current) {
+            suppressClickRef.current = false;
+            e.preventDefault();
+            e.stopPropagation();
+        }
+    };
+
     const handleDragStart = (event: DragStartEvent) => {
         setActiveId(event.active.id as string);
     };
@@ -119,11 +168,14 @@ export function TagList({
         >
             <div
                 ref={scrollContainerRef}
-                className={`mb-5 flex items-center gap-2 pb-2 pt-1 px-0 scrollbar-hide sm:mb-8 sm:gap-3 sm:pb-3 sm:pt-2 sm:px-1 ${
+                onPointerDown={handlePointerDown}
+                onClickCapture={handleClickCapture}
+                style={showTagManager ? undefined : { touchAction: 'pan-x pan-y' }}
+                className={`mb-5 flex items-center gap-2 pb-2 pt-1 px-0 scrollbar-hide select-none sm:mb-8 sm:gap-3 sm:pb-3 sm:pt-2 sm:px-1 ${
                     showTagManager
                         ? 'flex-wrap overflow-visible'
-                        : 'overflow-x-auto'
-                }`}
+                        : 'overflow-x-auto cursor-grab [&_button]:cursor-grab'
+                } ${isDragScrolling ? 'cursor-grabbing [&_button]:cursor-grabbing' : ''}`}
             >
                 {/* Recommendation Tag — non-draggable, rendered before sortable tags */}
                 {recommendTag && (
