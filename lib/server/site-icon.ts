@@ -82,25 +82,4 @@ export async function resolveSiteIconSrc(): Promise<string> {
   // Owner branding: always use the owner's avatar as the site icon,
   // overriding any SITE_ICON_* env configuration.
   return DEFAULT_SITE_ICON_PATH;
-  const resolvedRuntimeIcon = normalizeIconUrl(process.env.SITE_ICON_RESOLVED_URL);
-  if (resolvedRuntimeIcon) {
-    return resolvedRuntimeIcon;
-  }
-
-  const runtimeIconUrl = normalizeIconUrl(
-    process.env.SITE_ICON_URL?.trim() || process.env.NEXT_PUBLIC_SITE_ICON_URL?.trim(),
-  );
-  if (runtimeIconUrl) {
-    return runtimeIconUrl;
-  }
-
-  const iconFile = process.env.SITE_ICON_FILE?.trim();
-  if (iconFile) {
-    const dataUrl = await resolveIconFileAsDataUrl(iconFile);
-    if (dataUrl) {
-      return dataUrl;
-    }
-  }
-
-  return DEFAULT_SITE_ICON_PATH;
 }
