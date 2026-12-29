@@ -78,7 +78,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description: siteConfig.description.trim() || '電影・影集・動漫，隨時開場',
       images: [
         {
-          url: 'https://shuaibaba.pages.dev/og-image-shuai.png',
+          url: 'https://shuaibaba.pages.dev/og-owner.jpg?v=2',
           width: 1200,
           height: 630,
           alt: '帥爸爸電影院電影主題分享封面',
