@@ -79,6 +79,9 @@ async function resolveIconFileAsDataUrl(iconFile: string): Promise<string | null
 }
 
 export async function resolveSiteIconSrc(): Promise<string> {
+  // Owner branding: always use the owner's avatar as the site icon,
+  // overriding any SITE_ICON_* env configuration.
+  return DEFAULT_SITE_ICON_PATH;
   const resolvedRuntimeIcon = normalizeIconUrl(process.env.SITE_ICON_RESOLVED_URL);
   if (resolvedRuntimeIcon) {
     return resolvedRuntimeIcon;
