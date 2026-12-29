@@ -74,7 +74,7 @@ function PremiumHomePage() {
             </main>
 
             {/* Favorites Sidebar - Left */}
-            <FavoritesSidebar isPremium={true} />
+            <FavoritesSidebar isPremium={true} showFavoritesToggle={false} />
         </div>
     );
 }
