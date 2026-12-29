@@ -83,7 +83,7 @@ export function PremiumPasswordGate({ children }: { children: React.ReactNode })
     }
 
     return (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black text-white">
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black text-white" style={{ backgroundImage: 'linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.75)), url(/owner.svg)', backgroundSize: 'cover', backgroundPosition: 'center 22%' }}>
             <div className="w-full max-w-md p-4">
                 <form
                     id="premium-password-form"

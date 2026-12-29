@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import { SearchForm } from '@/components/search/SearchForm';
 import { NoResults } from '@/components/search/NoResults';
 import { Navbar } from '@/components/layout/Navbar';
+import { OwnerBanner } from '@/components/layout/OwnerBanner';
 import { SearchResults } from '@/components/home/SearchResults';
 import { usePremiumHomePage } from '@/lib/hooks/usePremiumHomePage';
 import { PremiumContent } from '@/components/premium/PremiumContent';
@@ -28,6 +29,7 @@ function PremiumHomePage() {
         <div className="min-h-screen bg-black">
             {/* Glass Navbar */}
             <Navbar onReset={handleReset} isPremiumMode={true} />
+            {!hasSearched && <OwnerBanner isPremiumMode={true} />}
 
             {/* Search Form - Separate from navbar */}
             <div className="max-w-7xl mx-auto px-4 mt-6 mb-8 relative" style={{

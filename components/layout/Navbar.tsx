@@ -26,6 +26,12 @@ export function Navbar({ onReset, isPremiumMode = false }: NavbarProps) {
                             onClick={onReset}
                             data-focusable
                         >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                                src="/owner-avatar.svg"
+                                alt="站長"
+                                className="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover flex-shrink-0 ring-2 ring-amber-500/70"
+                            />
                             <div className="flex flex-col min-w-0">
                                 <h1 className="text-lg sm:text-2xl font-bold text-[var(--text-color)] truncate">{siteConfig.name}</h1>
                             </div>

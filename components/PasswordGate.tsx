@@ -240,7 +240,7 @@ export function PasswordGate({
   const showManagedFields = loginMode === 'managed';
 
   return (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-[var(--bg-color)] bg-[image:var(--bg-image)] text-[var(--text-color)]">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black text-white" style={{ backgroundImage: 'linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.75)), url(/owner.svg)', backgroundSize: 'cover', backgroundPosition: 'center 22%' }}>
       <div className="w-full max-w-md p-4">
         <form
           id="password-form"
