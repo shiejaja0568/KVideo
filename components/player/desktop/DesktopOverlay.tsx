@@ -1,7 +1,6 @@
 import React from 'react';
 import { Icons } from '@/components/ui/Icon';
 
-import { DesktopMoreMenu } from './DesktopMoreMenu';
 import { DesktopSpeedMenu } from './DesktopSpeedMenu';
 
 interface DesktopOverlayProps {
@@ -62,13 +61,6 @@ export function DesktopOverlay({
     onSkipForward,
     onSkipBackward,
     showControls,
-    showMoreMenu,
-    isPremium = false,
-    isProxied,
-    onToggleMoreMenu,
-    onMoreMenuMouseEnter,
-    onMoreMenuMouseLeave,
-    onCopyLink,
     seekStepSeconds,
     playbackRate,
     showSpeedMenu,
@@ -77,8 +69,6 @@ export function DesktopOverlay({
     onSpeedChange,
     onSpeedMenuMouseEnter,
     onSpeedMenuMouseLeave,
-    webFullscreenSize,
-    onCycleWebFullscreenSize,
     containerRef,
     isRotated = false,
 }: DesktopOverlayProps) {
@@ -88,23 +78,6 @@ export function DesktopOverlay({
 
     return (
         <>
-            {/* More Menu (Top Left) - Moved slightly down and lower z-index to stay below navbar */}
-            <div className={`absolute top-8 left-6 z-40 transition-opacity duration-300 ${showControls ? 'opacity-100' : 'opacity-0'}`} style={{ pointerEvents: showControls ? 'auto' : 'none' }}>
-                <DesktopMoreMenu
-                    showMoreMenu={showMoreMenu}
-                    isPremium={isPremium}
-                    isProxied={isProxied}
-                    onToggleMoreMenu={onToggleMoreMenu}
-                    onMouseEnter={onMoreMenuMouseEnter}
-                    onMouseLeave={onMoreMenuMouseLeave}
-                    onCopyLink={onCopyLink}
-                    webFullscreenSize={webFullscreenSize}
-                    onCycleWebFullscreenSize={onCycleWebFullscreenSize}
-                    containerRef={containerRef}
-                    isRotated={isRotated}
-                />
-            </div>
-
             {isFullscreen && fullscreenClock && (
                 <div
                     className={`absolute top-8 left-1/2 -translate-x-1/2 z-40 transition-opacity duration-300 ${showFullscreenClock ? 'opacity-100' : 'opacity-0'}`}
