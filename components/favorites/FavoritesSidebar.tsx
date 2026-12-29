@@ -16,7 +16,7 @@ import { FavoritesFooter } from './FavoritesFooter';
 import { trapFocus } from '@/lib/accessibility/focus-management';
 import { useFloatingButtonPosition } from '@/lib/hooks/useFloatingButtonPosition';
 
-export function FavoritesSidebar({ isPremium = false }: { isPremium?: boolean }) {
+export function FavoritesSidebar({ isPremium = false, showFavoritesToggle = true }: { isPremium?: boolean; showFavoritesToggle?: boolean }) {
     const [isOpen, setIsOpen] = useState(false);
     const [deleteConfirm, setDeleteConfirm] = useState<{
         isOpen: boolean;
@@ -92,7 +92,7 @@ export function FavoritesSidebar({ isPremium = false }: { isPremium?: boolean })
     return (
         <>
             {/* Toggle Button - Left side */}
-            <button
+            {showFavoritesToggle && <button
                 onClick={(event) => {
                     if (consumeSyntheticClick(event)) return;
                     setIsOpen(true);
@@ -104,7 +104,7 @@ export function FavoritesSidebar({ isPremium = false }: { isPremium?: boolean })
                 title="点击打开收藏夹，拖动可调整位置"
             >
                 <Icons.Heart size={24} className="text-[var(--text-color)]" />
-            </button>
+            </button>}
 
             {/* Backdrop */}
             {isOpen && (

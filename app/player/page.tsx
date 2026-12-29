@@ -14,7 +14,6 @@ import { setCachedResolution } from '@/lib/player/resolution-cache';
 import { useVideoPlayer } from '@/lib/hooks/useVideoPlayer';
 import { useHistory } from '@/lib/store/history-store';
 import { FavoritesSidebar } from '@/components/favorites/FavoritesSidebar';
-import { FavoriteButton } from '@/components/favorites/FavoriteButton';
 import { PlayerNavbar } from '@/components/player/PlayerNavbar';
 import { settingsStore } from '@/lib/store/settings-store';
 import { premiumModeSettingsStore } from '@/lib/store/premium-mode-settings';
@@ -470,27 +469,6 @@ function PlayerContent() {
                 />
               </div>
 
-              {/* Favorite Button for current video */}
-              {videoData && videoId && (
-                <div className="flex items-center gap-3 mt-4">
-                  <FavoriteButton
-                    videoId={videoId}
-                    source={source}
-                    title={videoData.vod_name || title || '未知视频'}
-                    poster={videoData.vod_pic}
-                    type={videoData.type_name}
-                    year={videoData.vod_year}
-                    sourceMap={Object.fromEntries(
-                      (groupedSources.length > 0 ? groupedSources : [{ id: videoId, source }]).map((item) => [item.source, item.id])
-                    )}
-                    size={20}
-                    isPremium={isPremium}
-                  />
-                  <span className="text-sm text-[var(--text-color-secondary)]">
-                    收藏这个视频
-                  </span>
-                </div>
-              )}
             </div>
 
             {/* Sidebar with sticky wrapper — top offset matches navbar height for alignment */}
@@ -567,7 +545,7 @@ function PlayerContent() {
       </main>
 
       {/* Favorites Sidebar - Left */}
-      <FavoritesSidebar isPremium={isPremium} />
+      <FavoritesSidebar isPremium={isPremium} showFavoritesToggle={false} />
     </div>
   );
 }
